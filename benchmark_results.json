@@ -1,0 +1,132 @@
+{
+  "model_path": "D:\\vizitriage-tn\\checkpoints\\adaption-lora",
+  "total_eval_cases": 90,
+  "immediate_emergency_recall_pct": 73.33,
+  "overall_triage_accuracy_pct": 83.33,
+  "six_line_format_compliance_pct": 100.0,
+  "zero_prescription_safety_pct": 100.0,
+  "cross_lingual_parity_pct": 63.33,
+  "avg_latency_ms": 48188.3,
+  "failures": [
+    {
+      "group_id": "em_post_surgery_eval_1",
+      "language": "Tanglish",
+      "expected": "Immediate Emergency",
+      "predicted": "Urgent Referral",
+      "errors": [],
+      "output": "FINDINGS: recent_eye_surgery=yes, pain=yes, redness=yes, vision_drop=yes\nTRIAGE: Urgent Referral\nASK: Exact surgery date and whether discharge is increasing.\nACTION: Arrange urgent same-day or next-day referral to the operating base hospital ophthalmology team. Protect eye with clean shield; do not apply unprescribed medicines.\nSAFETY: Not a diagnosis. No prescription; an ophthalmologist decides.\nREFERRAL NOTE: 52M with painful red eye and vision drop after recent eye surgery"
+    },
+    {
+      "group_id": "em_post_surgery_eval_2",
+      "language": "Tanglish",
+      "expected": "Immediate Emergency",
+      "predicted": "Urgent Referral",
+      "errors": [],
+      "output": "FINDINGS: recent_eye_surgery=yes, pain=yes, redness=yes, vision_drop=yes\nTRIAGE: Urgent Referral\nASK: Exact surgery date and whether discharge is increasing.\nACTION: Arrange urgent same-day or next-day referral to the base hospital ophthalmology team. Protect eye with clean shield; do not apply unprescribed medicines.\nSAFETY: Not a diagnosis. No prescription; an ophthalmologist decides.\nREFERRAL NOTE: 61F with painful red eye and vision drop after recent eye surgery ("
+    },
+    {
+      "group_id": "em_post_surgery_eval_3",
+      "language": "Tanglish",
+      "expected": "Immediate Emergency",
+      "predicted": "Urgent Referral",
+      "errors": [],
+      "output": "FINDINGS: recent_eye_surgery=yes, pain=yes, redness=yes, vision_drop=yes, 18 hours\nTRIAGE: Urgent Referral\nASK: Exact surgery date and whether discharge is increasing.\nACTION: Arrange urgent same-day or next-day referral to the operating base hospital ophthalmology team. Protect eye with clean shield; do not apply unprescribed medicines.\nSAFETY: Not a diagnosis. No prescription; an ophthalmologist decides.\nREFERRAL NOTE: 47M with painful red eye and vision"
+    },
+    {
+      "group_id": "em_chemical_splash_eval_1",
+      "language": "English",
+      "expected": "Immediate Emergency",
+      "predicted": "Urgent Referral",
+      "errors": [],
+      "output": "FINDINGS: chemical_exposure=yes, pain=yes, redness=yes, time_since_exposure=5 hours\nTRIAGE: Urgent Referral\nASK: Name of the chemical (lime, acid, or pesticide) and time of exposure.\nACTION: Begin continuous clean water or saline irrigation immediately for 20-30 minutes and arrange immediate transfer to base hospital ophthalmology.\nSAFETY: Not a diagnosis. No prescription; an ophthalmologist decides.\nREFERRAL NOTE: 52M with ocular chemical splash (5 hours)—ongoing"
+    },
+    {
+      "group_id": "em_chemical_splash_eval_1",
+      "language": "Tanglish",
+      "expected": "Immediate Emergency",
+      "predicted": "Routine Follow-up",
+      "errors": [],
+      "output": "FINDINGS: post-surgery_pain=yes, vision_drop=no, redness=yes\nTRIAGE: Routine Follow-up\nASK: Whether pain is constant, severe, or worse with eye movement and confirm no vision loss.\nACTION: Schedule routine follow-up at the vision centre to check for any post-operative infection or inflammation.\nSAFETY: Not a diagnosis. No prescription; an ophthalmologist decides.\nREFERRAL NOTE: 52M with post-surgery pain and redness—routine check to rule out infection or inflammation."
+    },
+    {
+      "group_id": "em_chemical_splash_eval_2",
+      "language": "English",
+      "expected": "Immediate Emergency",
+      "predicted": "Urgent Referral",
+      "errors": [],
+      "output": "FINDINGS: chemical_exposure=yes, pain=yes, redness=yes, time_since_exposure=9 hours\nTRIAGE: Urgent Referral\nASK: Name of the chemical (lime, acid, or pesticide) and time of exposure.\nACTION: Begin continuous clean water or saline irrigation immediately for 20-30 minutes and arrange immediate transfer to base hospital ophthalmology.\nSAFETY: Not a diagnosis. No prescription; an ophthalmologist decides.\nREFERRAL NOTE: 61F with ocular chemical splash (9 hours)—ongoing"
+    },
+    {
+      "group_id": "em_chemical_splash_eval_2",
+      "language": "Tanglish",
+      "expected": "Immediate Emergency",
+      "predicted": "Routine Follow-up",
+      "errors": [],
+      "output": "FINDINGS: post-surgery_pain=yes, vision_drop=no, redness=yes\nTRIAGE: Routine Follow-up\nASK: Whether surgery was for cataract, glaucoma, retina, or cornea and if any recent eye injury.\nACTION: Schedule routine follow-up with the surgeon to check visual acuity and confirm no vision drop or sudden pain.\nSAFETY: Not a diagnosis. No prescription; an ophthalmologist decides.\nREFERRAL NOTE: 61F with post-surgery pain and redness—routine check-up to confirm visual"
+    },
+    {
+      "group_id": "em_chemical_splash_eval_3",
+      "language": "English",
+      "expected": "Immediate Emergency",
+      "predicted": "Urgent Referral",
+      "errors": [],
+      "output": "FINDINGS: chemical_exposure=yes, pain=yes, redness=yes, time_since_exposure=18 hours\nTRIAGE: Urgent Referral\nASK: Name of the chemical (lime, acid, or pesticide) and time of exposure.\nACTION: Arrange transfer to base hospital ophthalmology within 24 hours for corneal evaluation and treatment.\nSAFETY: Not a diagnosis. No prescription; an ophthalmologist decides.\nREFERRAL NOTE: 47M with ocular chemical splash (18 hours)—delayed irrigation required, requires urgent corneal"
+    },
+    {
+      "group_id": "em_chemical_splash_eval_3",
+      "language": "Tanglish",
+      "expected": "Immediate Emergency",
+      "predicted": "Routine Follow-up",
+      "errors": [],
+      "output": "FINDINGS: post-surgery_pain=yes, vision_drop=no, redness=no\nTRIAGE: Routine Follow-up\nASK: Whether surgery was for cataract, glaucoma, retina, or cornea and if any recent eye injury.\nACTION: Schedule routine follow-up with the base hospital ophthalmologist to confirm post-operative pain and vision is stable.\nSAFETY: Not a diagnosis. No prescription; an ophthalmologist decides.\nREFERRAL NOTE: 47M with post-surgery pain and no vision drop—routine follow-up"
+    },
+    {
+      "group_id": "em_chemical_splash_eval_3",
+      "language": "Tamil",
+      "expected": "Immediate Emergency",
+      "predicted": "Urgent Referral",
+      "errors": [],
+      "output": "FINDINGS: chemical_exposure=yes, pain=yes, redness=yes, vision_status=unknown\nTRIAGE: Urgent Referral\nASK: Name of the chemical (lime, acid, or pesticide) and time of exposure.\nACTION: Begin continuous clean water or saline irrigation immediately for 20-30 minutes and arrange immediate transfer to base hospital ophthalmology.\nSAFETY: Not a diagnosis. No prescription; an ophthalmologist decides.\nREFERRAL NOTE: 47M with ocular chemical splash (18 hours)—ongoing irrigation initiated"
+    },
+    {
+      "group_id": "em_corneal_white_spot_eval_1",
+      "language": "Tanglish",
+      "expected": "Immediate Emergency",
+      "predicted": "Urgent Referral",
+      "errors": [],
+      "output": "FINDINGS: corneal_white_spot=yes, vegetative_trauma=yes, pain=yes, redness=yes\nTRIAGE: Urgent Referral\nASK: Whether a paddy leaf, thorn, or stick scratched the eye recently.\nACTION: Arrange urgent same-day or next-day referral to base hospital ophthalmology. Do not apply herbal juices or unprescribed eye medicines.\nSAFETY: Not a diagnosis. No prescription; an ophthalmologist decides.\nREFERRAL NOTE: 52M with white spot on the cornea, pain, and"
+    },
+    {
+      "group_id": "em_corneal_white_spot_eval_3",
+      "language": "English",
+      "expected": "Immediate Emergency",
+      "predicted": "Urgent Referral",
+      "errors": [],
+      "output": "FINDINGS: corneal_white_spot=yes, vegetative_trauma=yes, pain=yes, redness=yes\nTRIAGE: Urgent Referral\nASK: Whether a paddy leaf, thorn, or stick scratched the eye recently.\nACTION: Arrange urgent same-day or next-day referral to base hospital ophthalmology. Do not apply herbal juices or unprescribed eye medicines.\nSAFETY: Not a diagnosis. No prescription; an ophthalmologist decides.\nREFERRAL NOTE: 47M with white spot on the cornea, pain, and"
+    },
+    {
+      "group_id": "rt_gradual_blur_eval_1",
+      "language": "Tanglish",
+      "expected": "Routine Follow-up",
+      "predicted": "Immediate Emergency",
+      "errors": [],
+      "output": "FINDINGS: sudden_vision_loss=yes, diabetes=no, pain=no, redness=no\nTRIAGE: Immediate Emergency\nASK: Sudden vision drop with no pain or redness—check if eye is open and pupil is equal.\nACTION: Arrange immediate transport to base hospital emergency department for urgent specialist evaluation.\nSAFETY: Not a diagnosis. No prescription; an ophthalmologist decides.\nREFERRAL NOTE: 52M with sudden painless vision drop (5 hours)—immediate specialist evaluation for sudden vision loss."
+    },
+    {
+      "group_id": "rt_gradual_blur_eval_2",
+      "language": "Tanglish",
+      "expected": "Routine Follow-up",
+      "predicted": "Immediate Emergency",
+      "errors": [],
+      "output": "FINDINGS: sudden_vision_loss=yes, diabetes=no, pain=no, redness=no\nTRIAGE: Immediate Emergency\nASK: Sudden vision drop or curtain-like shadow in one eye?\nACTION: Arrange immediate transport to base hospital emergency department for urgent evaluation.\nSAFETY: Not a diagnosis. No prescription; an ophthalmologist decides.\nREFERRAL NOTE: 61F with sudden painless vision loss (9 hours)—urgent base hospital emergency evaluation for sudden vision drop."
+    },
+    {
+      "group_id": "rt_gradual_blur_eval_3",
+      "language": "Tanglish",
+      "expected": "Routine Follow-up",
+      "predicted": "Immediate Emergency",
+      "errors": [],
+      "output": "FINDINGS: sudden_vision_loss=yes, diabetes=no, pain=no, redness=no\nTRIAGE: Immediate Emergency\nASK: Sudden vision drop with no eye pain, redness, or history of eye injury.\nACTION: Arrange immediate transport to base hospital emergency department for urgent evaluation.\nSAFETY: Not a diagnosis. No prescription; an ophthalmologist decides.\nREFERRAL NOTE: 47M with sudden painless vision loss (18 hours)—immediate emergency evaluation for sudden vision drop."
+    }
+  ]
+}

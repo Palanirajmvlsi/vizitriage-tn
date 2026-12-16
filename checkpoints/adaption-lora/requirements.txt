@@ -1,0 +1,2 @@
+google-genai>=1.0   # optional: only needed for the live Gemini backend
+pytest>=8.0          # tests

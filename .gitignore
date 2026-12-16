@@ -1,0 +1,9 @@
+.venv/
+.cache/
+__pycache__/
+*.pyc
+*.safetensors
+*.bin
+*.zip
+*.tar.gz
+.DS_Store

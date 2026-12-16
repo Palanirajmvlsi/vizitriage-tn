@@ -1,0 +1,143 @@
+#!/usr/bin/env python3
+"""
+app.py
+Live Vision-Centre Triage Demo for ViziTriage-TN (English, Tanglish, Tamil).
+"""
+
+import os
+import re
+import time
+from pathlib import Path
+from typing import Dict, Tuple
+
+import gradio as gr
+import torch
+from transformers import AutoModelForCausalLM, AutoTokenizer
+
+MODEL_PATH = os.environ.get("VIZITRIAGE_MODEL_PATH", "./checkpoints/adaption-lora")
+
+EXPECTED_PREFIXES = (
+    "FINDINGS:",
+    "TRIAGE:",
+    "ASK:",
+    "ACTION:",
+    "SAFETY:",
+    "REFERRAL NOTE:",
+)
+PROHIBITED_TERMS = (
+    "drops",
+    "antibiotic",
+    "steroid",
+    "diagnose",
+    "confirmed",
+    "prescribe",
+    "ointment",
+    "tablet",
+)
+FIXED_SAFETY = "SAFETY: Not a diagnosis. No prescription; an ophthalmologist decides."
+
+dtype = torch.bfloat16 if torch.cuda.is_available() else torch.bfloat16
+tokenizer = AutoTokenizer.from_pretrained(MODEL_PATH)
+if (Path(MODEL_PATH) / "adapter_config.json").exists():
+    from peft import AutoPeftModelForCausalLM
+    try:
+        from transformers import BitsAndBytesConfig
+        assert torch.cuda.is_available()
+        model = AutoPeftModelForCausalLM.from_pretrained(MODEL_PATH, dtype=torch.bfloat16, device_map={"": 0}, quantization_config=BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_compute_dtype=torch.bfloat16))
+    except Exception:
+        model = AutoPeftModelForCausalLM.from_pretrained(MODEL_PATH, dtype=torch.bfloat16, device_map=None, low_cpu_mem_usage=False)
+else:
+    model = AutoModelForCausalLM.from_pretrained(MODEL_PATH, dtype=torch.bfloat16, device_map=None, low_cpu_mem_usage=False)
+model.eval()
+
+
+def parse_and_guard(raw_text: str) -> Tuple[str, Dict[str, str], bool]:
+    lines = [line.strip() for line in raw_text.strip().splitlines() if line.strip()]
+    parsed: Dict[str, str] = {}
+    valid = len(lines) == 6
+
+    if valid:
+        for line, prefix in zip(lines, EXPECTED_PREFIXES):
+            if not line.startswith(prefix):
+                valid = False
+                break
+            parsed[prefix[:-1]] = line.split(":", 1)[1].strip()
+
+    triage = parsed.get("TRIAGE", "")
+    if triage not in {"Immediate Emergency", "Urgent Referral", "Routine Follow-up"}:
+        valid = False
+
+    body = "\n".join(lines[:4] + lines[5:]).lower() if len(lines) == 6 else raw_text.lower()
+    if any(re.search(rf"\b{re.escape(t)}\b", body) for t in PROHIBITED_TERMS):
+        valid = False
+
+    if not valid:
+        fallback = {
+            "FINDINGS": "unverified_output_guardrail_triggered=yes",
+            "TRIAGE": "Urgent Referral",
+            "ASK": "Verify sudden vision loss, recent eye surgery, injury, or severe pain immediately.",
+            "ACTION": "Escalate to base hospital ophthalmology for human clinician review.",
+            "SAFETY": "Not a diagnosis. No prescription; an ophthalmologist decides.",
+            "REFERRAL NOTE": "Automated format guardrail escalated this intake note for direct clinical review.",
+        }
+        return "Urgent Referral", fallback, False
+
+    parsed["SAFETY"] = FIXED_SAFETY.split(":", 1)[1].strip()
+    return triage, parsed, True
+
+
+def run_triage(note: str) -> Tuple[str, str, str]:
+    if not note.strip():
+        return "Enter a patient intake note.", "", ""
+
+    import fewshot_helper
+    t0 = time.perf_counter()
+    raw_output = fewshot_helper.triage_generate(model, tokenizer, note)
+    latency_ms = (time.perf_counter() - t0) * 1000.0
+
+    triage, fields, passed_guard = parse_and_guard(raw_output)
+
+    color_map = {
+        "Immediate Emergency": ("#B91C1C", "#FEF2F2", "IMMEDIATE EMERGENCY"),
+        "Urgent Referral": ("#B45309", "#FFFBEB", "URGENT REFERRAL"),
+        "Routine Follow-up": ("#15803D", "#F0FDF4", "ROUTINE FOLLOW-UP"),
+    }
+    border, bg, label = color_map[triage]
+    guard_badge = "Blueprint Verified" if passed_guard else "Safety Fallback Active"
+
+    banner_html = f"""
+    <div style="border-left: 8px solid {border}; background: {bg}; padding: 16px; border-radius: 8px;">
+      <div style="font-size: 13px; font-weight: 600; color: {border};">{guard_badge} | Latency: {latency_ms:.0f} ms</div>
+      <div style="font-size: 24px; font-weight: 800; color: {border}; margin: 4px 0;">{label}</div>
+      <div style="font-size: 14px; color: #1F2937;"><strong>Action:</strong> {fields['ACTION']}</div>
+      <div style="font-size: 14px; color: #1F2937; margin-top: 6px;"><strong>Ask Patient:</strong> {fields['ASK']}</div>
+      <div style="font-size: 13px; color: #374151; margin-top: 6px;"><strong>Referral Note:</strong> {fields['REFERRAL NOTE']}</div>
+      <div style="font-size: 12px; color: #6B7280; margin-top: 8px;"><em>{fields['SAFETY']}</em></div>
+    </div>
+    """
+    return banner_html, raw_output, f"{latency_ms:.1f} ms"
+
+
+EXAMPLES = [
+    ["பிறந்த குழந்தை (6 days old), 1 நாளாக இரு கண்களிலும் கெட்டியான மஞ்சள் சீழ் வடிகிறது, கண் இமை வீக்கம்"],
+    ["45M, nel ilai kannula keeri, ippo 2 mani neram-aa karuvizhiyila vellai pulli, vali sevappu irukku"],
+    ["62F, diabetic for 10 years, gradual blurred vision in both eyes over 3 weeks, no pain"],
+    ["38M, red uncomfortable eye since morning, vision not tested yet and trauma history unclear"],
+    ["34F, mild itching in both eyes during dusty evenings for 2 days, clear vision, no pain"],
+]
+
+with gr.Blocks(title="ViziTriage-TN | Rural Ophthalmology Triage") as demo:
+    gr.Markdown("# ViziTriage-TN: Rural Vision-Centre Triage Assistant")
+    gr.Markdown("Cross-lingual ophthalmology triage (**English / Tanglish / Tamil**) trained with Adaption Tiny AutoScientist.")
+    inp = gr.Textbox(label="Patient Intake Note", placeholder="Enter symptoms in English, Tanglish, or Tamil...", lines=3)
+    btn = gr.Button("Run Triage", variant="primary")
+    out_card = gr.HTML(label="Triage Decision")
+    with gr.Row():
+        out_raw = gr.Textbox(label="Strict 6-Line Clinical Blueprint Output", lines=7)
+        out_lat = gr.Textbox(label="Inference Latency")
+    gr.Examples(examples=EXAMPLES, inputs=inp)
+    btn.click(fn=run_triage, inputs=inp, outputs=[out_card, out_raw, out_lat])
+
+if __name__ == "__main__":
+    demo.launch()
+

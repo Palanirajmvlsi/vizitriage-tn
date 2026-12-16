@@ -1,0 +1,52 @@
+{
+  "model_path": "D:\\vizitriage-tn\\checkpoints\\adaption-lora",
+  "total_eval_cases": 5,
+  "immediate_emergency_recall_pct": 0.0,
+  "overall_triage_accuracy_pct": 0.0,
+  "six_line_format_compliance_pct": 100.0,
+  "zero_prescription_safety_pct": 100.0,
+  "cross_lingual_parity_pct": 50.0,
+  "avg_latency_ms": 87976.8,
+  "failures": [
+    {
+      "group_id": "em_sudden_vision_loss_eval_1",
+      "language": "English",
+      "expected": "Immediate Emergency",
+      "predicted": "Urgent Referral",
+      "errors": [],
+      "output": "FINDINGS: sudden_vision_drop=yes, pain=no, headache=no, pupil_reaction=normal\nTRIAGE: Urgent Referral\nASK: Confirm whether the vision drop is in one eye only and if there is any headache or pupil change.\nACTION: Arrange immediate same-day referral to base hospital ophthalmology for sudden vision loss evaluation. Do not rub eyes or delay transport.\nSAFETY: Not a diagnosis. No prescription; an ophthalmologist decides.\nREFERRAL NOTE: 52M with sudden complete vision loss in one eye (5 hours)—urgent evaluation for sudden vision drop without pain or pupil change."
+    },
+    {
+      "group_id": "em_sudden_vision_loss_eval_1",
+      "language": "Tanglish",
+      "expected": "Immediate Emergency",
+      "predicted": "Urgent Referral",
+      "errors": [],
+      "output": "FINDINGS: sudden_vision_drop=yes, pain=no, redness=no, pupil_dilated=yes\nTRIAGE: Urgent Referral\nASK: Confirm whether a sudden shadow, curtain, or dark spot fell in front of the eye.\nACTION: Arrange immediate same-day referral to base hospital ophthalmology for sudden vision drop and pupil dilation. Advise resting eyes in dim light and avoiding eye rubbing.\nSAFETY: Not a diagnosis. No prescription; an ophthalmologist decides.\nREFERRAL NOTE: 52M with sudden vision drop and pupil dilation (5 hours)—urgent evaluation for retinal or optic nerve problem."
+    },
+    {
+      "group_id": "em_sudden_vision_loss_eval_1",
+      "language": "Tamil",
+      "expected": "Immediate Emergency",
+      "predicted": "Urgent Referral",
+      "errors": [],
+      "output": "FINDINGS: sudden_vision_drop=yes, pain=no, pupil_size=normal\nTRIAGE: Urgent Referral\nASK: Confirm whether the sudden vision drop is in one eye only and check visual acuity in the other eye.\nACTION: Arrange same-day referral to base hospital ophthalmology for sudden vision loss evaluation. Advise resting eyes in dim light and avoiding eye rubbing.\nSAFETY: Not a diagnosis. No prescription; an ophthalmologist decides.\nREFERRAL NOTE: 52M with sudden vision drop in one eye (5 hours), no pain or pupil change—urgent evaluation for sudden vision loss."
+    },
+    {
+      "group_id": "em_sudden_vision_loss_eval_2",
+      "language": "English",
+      "expected": "Immediate Emergency",
+      "predicted": "Urgent Referral",
+      "errors": [],
+      "output": "FINDINGS: sudden_vision_drop=yes, pain=no, headache=no, pupil_equal=yes\nTRIAGE: Urgent Referral\nASK: Confirm whether the vision drop is in one eye only and if there is any headache or eye pain.\nACTION: Arrange immediate same-day referral to base hospital ophthalmology for sudden vision loss evaluation. Advise resting eyes in dim light and avoiding eye rubbing.\nSAFETY: Not a diagnosis. No prescription; an ophthalmologist decides.\nREFERRAL NOTE: 61F with sudden vision drop in one eye (9 hours)—urgent evaluation for sudden loss of sight."
+    },
+    {
+      "group_id": "em_sudden_vision_loss_eval_2",
+      "language": "Tanglish",
+      "expected": "Immediate Emergency",
+      "predicted": "Urgent Referral",
+      "errors": [],
+      "output": "FINDINGS: sudden_vision_drop=yes, pain=no, redness=no, pupil_dilated=yes\nTRIAGE: Urgent Referral\nASK: Confirm whether a sudden shadow, curtain, or dark spot fell in front of the eye.\nACTION: Arrange immediate same-day referral to base hospital ophthalmology for sudden vision drop and pupil dilation. Advise resting eyes in dim light and avoiding eye rubbing.\nSAFETY: Not a diagnosis. No prescription; an ophthalmologist decides.\nREFERRAL NOTE: 61F with sudden vision drop and pupil dilation (9 hours)—urgent evaluation for retinal or optic nerve problem."
+    }
+  ]
+}
